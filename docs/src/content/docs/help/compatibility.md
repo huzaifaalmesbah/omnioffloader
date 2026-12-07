@@ -9,7 +9,7 @@ sidebar:
 
 | | Minimum |
 | --- | --- |
-| WordPress | 6.6 (tested up to 7.1) |
+| WordPress | 6.6 (tested up to 7.2) |
 | PHP | 8.1 |
 | Storage | An Amazon S3, Cloudflare R2, DigitalOcean Spaces, Backblaze B2 or Wasabi bucket, or any S3-compatible storage |
 

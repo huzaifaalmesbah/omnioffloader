@@ -67,7 +67,7 @@ Moving to the cloud is not a one-way trip: **Bring Back** restores offloaded med
 
 ## 📋 Requirements
 
-- **WordPress**: 6.6 or higher (tested up to 7.1)
+- **WordPress**: 6.6 or higher (tested up to 7.2)
 - **PHP**: 8.1 or higher
 - **PHP extensions**: `curl`, `json`, `mbstring`, `openssl`, `simplexml`
 

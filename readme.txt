@@ -2,7 +2,7 @@
 Contributors: huzaifaalmesbah
 Tags: offload, cloud storage, cdn, media library, s3
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.7
 License: GPL-2.0-or-later
@@ -396,6 +396,7 @@ Depending on the provider you choose:
 * With the Media Library open, OmniOffloader only takes over a background upload when the background worker has really stopped. The page stays quick and frees a server process.
 * The media status script now loads on post edit screens only when the media library can open there.
 * For hosts behind a CDN or firewall: the new `OMNIOFFLOADER_LOOPBACK_URL` constant sends background requests straight to your own server.
+* Tested with WordPress 7.2.
 
 **Fixes**
 

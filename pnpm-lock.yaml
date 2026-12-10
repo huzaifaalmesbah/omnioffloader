@@ -171,8 +171,8 @@ importers:
   .:
     dependencies:
       '@wordpress/api-fetch':
-        specifier: ^7.52.0
-        version: 7.55.0
+        specifier: ^8.3.0
+        version: 8.3.0
       '@wordpress/components':
         specifier: ^38.0.0
         version: 38.0.0(@date-fns/tz@1.5.0)(@emotion/is-prop-valid@1.4.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(postcss@8.5.28)(react-dom@19.3.0(react@18.3.1))(react@18.3.1)(stylelint@16.26.1(supports-color@8.1.1)(typescript@5.9.3))(supports-color@8.1.1)
@@ -1972,6 +1972,9 @@ packages:
   '@tannin/sprintf@1.3.3':
     resolution: {integrity: sha512-RwARl+hFwhzy0tg9atWcchLFvoQiOh4rrP7uG2N5E4W80BPCUX0ElcUR9St43fxB9EfjsW2df9Qp+UsTbvQDjA==}
 
+  '@tannin/sprintf@1.3.4':
+    resolution: {integrity: sha512-Kypdet5L0Hhkfbdkn2QREczNTjCXhiAnouRINyAePy1lZKHD/zcwiqN93HC7i/vVCAuzNAlp+wuT4yOZ5icOSQ==}
+
   '@tootallnate/quickjs-emscripten@0.23.0':
     resolution: {integrity: sha512-C5Mc6rdnsaJDjO3UpGW/CQTHtCKaYlScZTly4JIu97Jxo/odCiH0ITnDXSJPTOrEKk/ycSZ0AOgTmkDtkOsvIA==}
 
@@ -2394,9 +2397,9 @@ packages:
     resolution: {integrity: sha512-vhAsPgOgfOZ09IMNDBUf2KgERY1ZhzOADnpIr2JeH27EL2HtPOTLZGPB8pi30JdTHfff2ttZ8EWf1XU2iF17Tg==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
 
-  '@wordpress/api-fetch@7.55.0':
-    resolution: {integrity: sha512-xT80VXmnvFdK71FJQwZ+9sWaWYvBavm9TCaySzbXYAT24sHzONSa9lCvAOcfvPKVFQcBFExT6EalB4U3A0JKPg==}
-    engines: {node: '>=18.12.0', npm: '>=8.19.2'}
+  '@wordpress/api-fetch@8.3.0':
+    resolution: {integrity: sha512-3lM8tg8hlfXX3/UYSaFjpVVTfzEsK9+N63ItyZnrcCgBVI79hJu52H/OtEP0hDCXvUIPt7qt8K2Ldc/whvR6gg==}
+    engines: {node: '>=22.13.0'}
 
   '@wordpress/babel-preset-default@8.55.0':
     resolution: {integrity: sha512-CpH2eLG+a1phsmjo1seVB7aoAg98FApYnssFridkVfofMGEypZMGL5eGhxSSTzw++zN8imenKs1elQE7SIH7lQ==}
@@ -2506,6 +2509,10 @@ packages:
     resolution: {integrity: sha512-oI5NkudaBOewGR/qxPKx7us4h/D+Iokr1UPJHdh3pSnwhUgXFS1ptY7O98Hl6HpUZMyTwdP60fZJ5hlgSyivVA==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
 
+  '@wordpress/hooks@5.3.0':
+    resolution: {integrity: sha512-qeh1gFVg1jS4/XVnQeUDSPwBDmMYpDzYDJ9r4PwUbabwmk+Ng2uMwuD08VeMiGobdC/de2uyJJNaDn003i1TFQ==}
+    engines: {node: '>=22.13.0'}
+
   '@wordpress/html-entities@4.55.0':
     resolution: {integrity: sha512-RQhGSbG0Lnnr+WLFJav3917a9L56/jI1K+cPcFidR87f1w8QJDCvmO3Jr9rzuGdCtgIfGKjaOHGFxjxYE/Milg==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
@@ -2513,6 +2520,11 @@ packages:
   '@wordpress/i18n@6.28.0':
     resolution: {integrity: sha512-it2GLsty4A6YLf30DOt+qSc40EjpCXavLwaKxREQkkSJgCPvka2jn3bKcku4KCrf4wAlYArxoY0yiEf8CSC5gw==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
+    hasBin: true
+
+  '@wordpress/i18n@7.3.0':
+    resolution: {integrity: sha512-c522e+jsjnuT0RWwb+m854H6/oQIDY1QGXBoXuxh9ROiiiSTiMtp24Ebk5AggWRSk1BXwSIdHU67YDj+awlJTw==}
+    engines: {node: '>=22.13.0'}
     hasBin: true
 
   '@wordpress/icons@15.5.0':
@@ -2588,6 +2600,10 @@ packages:
   '@wordpress/private-apis@1.55.0':
     resolution: {integrity: sha512-i3VIoRP7XXOQoNSNFO8yqRIX3ujzUg+qK//Ldz/7hPtY3kRuvGRJhadJuifC9donXe2265am3LSO1lwxvq2uWA==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
+
+  '@wordpress/private-apis@3.3.0':
+    resolution: {integrity: sha512-FQVZ5CbN4B3FxyUrC0bxYFOABVcaimaNlSi87PfvetdVLGiqxs73T8WWP3PGmLiDOdlUzdMmZnWiWyObayaORw==}
+    engines: {node: '>=22.13.0'}
 
   '@wordpress/redux-routine@5.55.0':
     resolution: {integrity: sha512-ui7VqyNSD4JEKmXUbPdxQ18lAGN/ive8bwMZ9eLpBjyEUhUFw/hEZaT/rvCVX3EGlGu1o7FxnFxM2QJfIouKVA==}
@@ -2706,6 +2722,10 @@ packages:
   '@wordpress/url@4.55.0':
     resolution: {integrity: sha512-BOT83/0a5N8NVjGXbu3aOeowpDL9xw6jPegxNViSjWYwmR6ceN49hw94+YTcUkMqBZOXEk1KH0XFKuklArMo4Q==}
     engines: {node: '>=18.12.0', npm: '>=8.19.2'}
+
+  '@wordpress/url@5.3.0':
+    resolution: {integrity: sha512-F/Qd9hDprV3hegmDFk/OnPqgZZszvGU+wCkouUdYIdjG7pQGkR6orjqQjQ3tub0sbwaG5eoND5/FWMRkfOLLbg==}
+    engines: {node: '>=22.13.0'}
 
   '@wordpress/warning@3.55.0':
     resolution: {integrity: sha512-fDRpNPEYxAYhHFhW8uZiqMVKq2hujxT643Kp0+mm5gthjut1Y/SUS3PtYwGBY7o7CslFq0ZvB/rw19t1iET3FA==}
@@ -9419,6 +9439,8 @@ snapshots:
 
   '@tannin/sprintf@1.3.3': {}
 
+  '@tannin/sprintf@1.3.4': {}
+
   '@tootallnate/quickjs-emscripten@0.23.0': {}
 
   '@tybys/wasm-util@0.10.4':
@@ -9875,11 +9897,11 @@ snapshots:
       '@wordpress/dom-ready': 4.55.0
       '@wordpress/i18n': 6.28.0
 
-  '@wordpress/api-fetch@7.55.0':
+  '@wordpress/api-fetch@8.3.0':
     dependencies:
-      '@wordpress/i18n': 6.28.0
-      '@wordpress/private-apis': 1.55.0
-      '@wordpress/url': 4.55.0
+      '@wordpress/i18n': 7.3.0
+      '@wordpress/private-apis': 3.3.0
+      '@wordpress/url': 5.3.0
 
   '@wordpress/babel-preset-default@8.55.0(supports-color@8.1.1)':
     dependencies:
@@ -10108,12 +10130,21 @@ snapshots:
 
   '@wordpress/hooks@4.55.0': {}
 
+  '@wordpress/hooks@5.3.0': {}
+
   '@wordpress/html-entities@4.55.0': {}
 
   '@wordpress/i18n@6.28.0':
     dependencies:
       '@tannin/sprintf': 1.3.3
       '@wordpress/hooks': 4.55.0
+      gettext-parser: 1.4.0
+      tannin: 1.2.0
+
+  '@wordpress/i18n@7.3.0':
+    dependencies:
+      '@tannin/sprintf': 1.3.4
+      '@wordpress/hooks': 5.3.0
       gettext-parser: 1.4.0
       tannin: 1.2.0
 
@@ -10184,6 +10215,8 @@ snapshots:
       requestidlecallback: 0.3.0
 
   '@wordpress/private-apis@1.55.0': {}
+
+  '@wordpress/private-apis@3.3.0': {}
 
   '@wordpress/redux-routine@5.55.0(redux@5.0.1)':
     dependencies:
@@ -10416,6 +10449,8 @@ snapshots:
   '@wordpress/url@4.55.0':
     dependencies:
       remove-accents: 0.5.0
+
+  '@wordpress/url@5.3.0': {}
 
   '@wordpress/warning@3.55.0': {}
 

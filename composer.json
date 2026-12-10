@@ -23,7 +23,7 @@
 		"phpstan/extension-installer": "^1.4",
 		"wp-coding-standards/wpcs": "^3.1",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-		"php-stubs/wp-cli-stubs": "^2.12",
+		"php-stubs/wp-cli-stubs": "^3.0",
 		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"phpstan/phpstan-strict-rules": "^2.0"
 	},

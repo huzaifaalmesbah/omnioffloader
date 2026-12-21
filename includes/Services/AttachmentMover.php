@@ -82,7 +82,7 @@ class AttachmentMover {
 	public function move( $attachment_id, $delete_old = true ) {
 		$attachment_id = (int) $attachment_id;
 
-		if ( ! self::is_offloaded( $attachment_id ) ) {
+		if ( $attachment_id < 1 || ! self::is_offloaded( $attachment_id ) ) {
 			return false;
 		}
 
@@ -154,8 +154,8 @@ class AttachmentMover {
 	/**
 	 * Move by copying inside the bucket: no download, no upload.
 	 *
-	 * @param int  $attachment_id Attachment ID.
-	 * @param bool $delete_old    Delete the old copies once the new ones are confirmed.
+	 * @param positive-int $attachment_id Attachment ID.
+	 * @param bool         $delete_old    Delete the old copies once the new ones are confirmed.
 	 * @return bool|null Null when a server-side copy cannot do it (another
 	 *                   bucket or provider, a key the plugin did not build,
 	 *                   an object too large to copy); the caller then moves
@@ -258,7 +258,7 @@ class AttachmentMover {
 	 * go through the server instead. The attachment still points to its old
 	 * folder, which is untouched.
 	 *
-	 * @param int                 $attachment_id Attachment ID.
+	 * @param positive-int        $attachment_id Attachment ID.
 	 * @param array<string, bool> $copied        Destination key => copied.
 	 * @return null
 	 */

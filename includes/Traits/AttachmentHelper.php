@@ -639,6 +639,10 @@ trait AttachmentHelper {
 	 * @return void
 	 */
 	public static function write_offload_meta( $attachment_id, $provider_key, $bucket, $subdir, $retention ) {
+		if ( $attachment_id < 1 ) {
+			return;
+		}
+
 		update_post_meta( $attachment_id, 'omnioffloader_offloaded', 1 );
 		update_post_meta( $attachment_id, 'omnioffloader_offloaded_at', time() );
 		update_post_meta( $attachment_id, 'omnioffloader_provider', $provider_key );
@@ -658,6 +662,10 @@ trait AttachmentHelper {
 	 * @return void
 	 */
 	public static function clear_offload_meta( $attachment_id ) {
+		if ( $attachment_id < 1 ) {
+			return;
+		}
+
 		delete_post_meta( $attachment_id, 'omnioffloader_offloaded' );
 		delete_post_meta( $attachment_id, 'omnioffloader_offloaded_at' );
 		delete_post_meta( $attachment_id, 'omnioffloader_provider' );

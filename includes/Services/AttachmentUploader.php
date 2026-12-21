@@ -295,7 +295,7 @@ class AttachmentUploader {
 		if ( ! apply_filters( 'omnioffloader_should_offload_attachment', true, $attachment_id ) ) {
 			// Queued by a bulk run or the Media Library, but never processed:
 			// without this its badge would show "Queued" forever.
-			if ( 'queued' === get_post_meta( $attachment_id, 'omnioffloader_status', true ) ) {
+			if ( $attachment_id > 0 && 'queued' === get_post_meta( $attachment_id, 'omnioffloader_status', true ) ) {
 				delete_post_meta( $attachment_id, 'omnioffloader_status' );
 			}
 

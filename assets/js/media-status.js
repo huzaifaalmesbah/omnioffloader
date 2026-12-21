@@ -744,7 +744,7 @@
 			return;
 		}
 
-		// WordPress 7.2 renders the checkbox cell as a <td>, earlier versions as a <th>.
+		// WordPress 7.1 and later render the checkbox cell as a <td>, earlier versions as a <th>.
 		var $checkedBoxes = $('tbody .check-column input[type="checkbox"]:checked');
 		if (!$checkedBoxes.length) {
 			return;

@@ -405,7 +405,7 @@ Depending on the provider you choose:
 * The video and poster WordPress makes from an animated GIF, and the original file of a converted HEIC photo, are now offloaded, restored and deleted together with their attachment.
 * The Media Library status badges now also update for uploads WordPress processes in the browser.
 * The Media Library no longer fills your server's error log while it checks upload status. With many items on screen, some servers logged a "log buffer is full" error for every check.
-* On WordPress 7.2, **Offload to Cloud** and **Bring Back to Server** in the Media Library's Bulk actions menu work in place again, with live progress on each row. Before, the page reloaded first.
+* On WordPress 7.1 and later, **Offload to Cloud** and **Bring Back to Server** in the Media Library's Bulk actions menu work in place again, with live progress on each row. Before, the page reloaded first.
 * A malformed request to the background queue is now turned away without adding a warning to your server's error log.
 
 = 0.1.7 =

@@ -388,6 +388,7 @@ Depending on the provider you choose:
 **Security**
 
 * Updated the bundled Symfony Filesystem library to 6.4.50, which fixes CVE-2026-135803.
+* Updated the bundled Guzzle HTTP library to 8.8.1 and JMESPath to 2.11.0, which fix several published security advisories.
 
 **Improvements**
 
@@ -441,7 +442,7 @@ Older releases: see the [full changelog](https://omnioffloader.vercel.app/change
 == Upgrade Notice ==
 
 = Unreleased =
-Fixes missing thumbnails in the cloud for images WordPress resizes in the browser (block editor on WordPress 7.1, Media Library on 7.2). Background jobs no longer stop your site's other scheduled tasks, their requests are more secure, and a bundled library gets a security fix. Recommended for all users, and before updating to WordPress 7.2.
+Fixes missing thumbnails in the cloud for images WordPress resizes in the browser (block editor on WordPress 7.1, Media Library on 7.2). Background jobs no longer stop your site's other scheduled tasks, their requests are more secure, and bundled libraries get security fixes. Recommended for all users, and before updating to WordPress 7.2.
 
 = 0.1.7 =
 A new Storage overview on the Dashboard, and faster Bring Back and Tools screens on large media libraries. Recommended for all users.

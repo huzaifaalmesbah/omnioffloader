@@ -179,6 +179,23 @@ omnioffloader_loopback_check( false === $queue->call( 'is_valid_loopback_request
 $_POST = array();
 omnioffloader_loopback_check( false === $queue->call( 'is_valid_loopback_request' ), 'a missing token is refused' );
 
+// omnioffloader_token[]=… from an anonymous request: refused, and without a
+// PHP warning in the site's error log for each such request.
+$omnioffloader_token_warnings = 0;
+// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- counts warnings raised by the token check.
+set_error_handler(
+	static function () use ( &$omnioffloader_token_warnings ) {
+		++$omnioffloader_token_warnings;
+
+		return true;
+	}
+);
+$_POST                         = array( 'omnioffloader_token' => array( $token ) );
+$omnioffloader_array_refused   = false === $queue->call( 'is_valid_loopback_request' );
+restore_error_handler();
+omnioffloader_loopback_check( $omnioffloader_array_refused, 'a token sent as an array is refused' );
+omnioffloader_loopback_check( 0 === $omnioffloader_token_warnings, 'an array token raises no PHP warning' );
+
 // ---------------------------------------------------------------------------
 echo "\nTest 3: an unauthenticated hit is refused before any queue state is touched\n";
 

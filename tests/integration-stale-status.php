@@ -3,8 +3,9 @@
  * Integration test: the Media Library status route clears a "queued" /
  * "processing" status that no job will ever resolve.
  *
- * Needs a configured provider (the route only exists with the engine on);
- * touches no bucket.
+ * Needs a configured provider (the stale check reads the upload queue, which
+ * only exists with the engine on); touches no bucket. The route's methods
+ * and permissions are covered in CI by integration-status-route.php.
  *
  * Usage: wp --user=<admin> eval-file tests/integration-stale-status.php
  *

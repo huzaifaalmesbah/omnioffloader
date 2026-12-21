@@ -609,15 +609,16 @@ class Helpers {
 		$back = 0;
 
 		foreach ( $rows as $row ) {
-			$file = (string) $row->file;
+			$post_id = (int) $row->post_id;
+			$file    = (string) $row->file;
 
 			// Relative to the uploads folder unless absolute, as get_attached_file() reads it.
 			if ( 0 !== strpos( $file, '/' ) && ! preg_match( '|^.:\\\\|', $file ) ) {
 				$file = $base . $file;
 			}
 
-			if ( '' !== (string) $row->file && file_exists( $file ) ) {
-				delete_post_meta( (int) $row->post_id, 'omnioffloader_status', self::STATUS_MISSING );
+			if ( $post_id > 0 && '' !== (string) $row->file && file_exists( $file ) ) {
+				delete_post_meta( $post_id, 'omnioffloader_status', self::STATUS_MISSING );
 				++$back;
 			}
 		}

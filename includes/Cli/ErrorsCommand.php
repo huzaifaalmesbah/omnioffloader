@@ -242,6 +242,10 @@ class ErrorsCommand {
 		WP_CLI::confirm( sprintf( 'Clear the error log of %d attachment(s)?', count( $ids ) ), $assoc_args );
 
 		foreach ( $ids as $id ) {
+			if ( $id < 1 ) {
+				continue;
+			}
+
 			delete_post_meta( $id, 'omnioffloader_error_log' );
 
 			if ( 'failed' === get_post_meta( $id, 'omnioffloader_status', true ) ) {

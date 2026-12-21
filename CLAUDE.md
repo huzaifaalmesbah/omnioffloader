@@ -199,7 +199,7 @@ All mutations via REST; `@wordpress/api-fetch` sends the nonce. Every route: exp
 - `GET/POST /provider/credentials` · `POST /provider/test-connection` — all take a provider arg
 - `POST /offload/attachment/{id}` · `POST /offload/bulk` · `GET /offload/bulk/progress` · `POST /offload/bulk/cancel` · `GET /offload/errors` (`state` all/local/offloaded, `Helpers::failed_ids()`) · `POST /offload/errors/retry` (queues every failed offload as a bulk offload — Tools → Failed Items)
 - `GET /bring-back/preflight` · `POST /bring-back/attachment/{id}` · `POST /bring-back/bulk` · `GET /bring-back/bulk/progress` · `POST /bring-back/bulk/cancel`
-- `POST /bulk/action` (Media Library bulk offload/restore of selected IDs, `maxItems` 1000, `manage_options`) · `GET /offload/attachment-status` (Media Library live badges, `upload_files`, read-only)
+- `POST /bulk/action` (Media Library bulk offload/restore of selected IDs, `maxItems` 1000, `manage_options`) · `POST /offload/attachment-status` (Media Library live badges, `upload_files`, read-only; IDs in the body so the URL stays under FPM's 1,024-char access-log line — GET still accepted for cached scripts)
 - `GET /move/preflight` · `POST /move/bulk` · `GET /move/bulk/progress` · `POST /move/bulk/cancel` — move media offloaded under an earlier Path Prefix into the current (saved) folder (`BulkMoveProcessor` → `AttachmentMover`)
 - `GET /retention/preflight` · `POST /retention/bulk` · `GET /retention/bulk/progress` · `POST /retention/bulk/cancel` — apply the **saved** retention policy to already-offloaded media (the client never sends a policy)
 

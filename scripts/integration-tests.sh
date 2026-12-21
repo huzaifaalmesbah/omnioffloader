@@ -38,6 +38,9 @@ SKIP=" integration-bulk-rest.php integration-stale-status.php "
 # unbound variable under `set -u`.
 path_arg=(--no-color)
 if [ -n "$WP_PATH" ]; then
+	# Use an absolute path. A relative one ends up in the uploads folder
+	# path, and the plugin's file checks reject it.
+	WP_PATH="$(cd "$WP_PATH" && pwd -P)"
 	path_arg+=(--path="$WP_PATH")
 fi
 if [ -n "${WP_URL:-}" ]; then

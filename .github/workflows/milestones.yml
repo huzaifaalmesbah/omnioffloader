@@ -3,19 +3,18 @@ name: Milestones
 # A PR merged into main without a milestone joins the next release: the open
 # milestone with the lowest version number. release-please.yml closes that
 # milestone when the version ships. Release PRs are left alone.
-# pull_request_target: setting a milestone needs a write token, which a
-# fork's pull_request run doesn't get. Safe here: no checkout, and PR data is
-# only read through the API, never put in a shell command.
+# Runs on the push the merge makes, not on pull_request_target: GitHub blocks
+# pull_request_target on public repositories by default, and a fork's
+# pull_request run gets no write token. The merged PR is found from the
+# pushed commit through the API; nothing is checked out.
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [closed]
+  push:
     branches: [main]
 
 permissions: {}
 
 jobs:
   assign:
-    if: ${{ github.event.pull_request.merged && !github.event.pull_request.milestone && !startsWith(github.event.pull_request.head.ref, 'release-please--') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -25,9 +24,31 @@ jobs:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
+            const { owner, repo } = context.repo;
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit( {
+              owner,
+              repo,
+              commit_sha: context.sha,
+            } );
+            // The PR this push merged into main. A direct push has none.
+            const pr = prs.find(
+              ( p ) => p.merged_at && p.base.ref === 'main' && p.merge_commit_sha === context.sha
+            );
+            if ( ! pr ) {
+              core.info( `No pull request was merged by ${ context.sha }.` );
+              return;
+            }
+            if ( pr.milestone ) {
+              core.info( `#${ pr.number } is already in milestone ${ pr.milestone.title }.` );
+              return;
+            }
+            if ( pr.head.ref.startsWith( 'release-please--' ) ) {
+              core.info( `#${ pr.number } is a release PR.` );
+              return;
+            }
             const milestones = await github.paginate( github.rest.issues.listMilestones, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
+              owner,
+              repo,
               state: 'open',
             } );
             const parse = ( title ) => title.split( '.' ).map( Number );
@@ -42,9 +63,9 @@ jobs:
               return;
             }
             await github.rest.issues.update( {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
+              owner,
+              repo,
+              issue_number: pr.number,
               milestone: next.number,
             } );
-            core.info( `Added #${ context.payload.pull_request.number } to milestone ${ next.title }.` );
+            core.info( `Added #${ pr.number } to milestone ${ next.title }.` );

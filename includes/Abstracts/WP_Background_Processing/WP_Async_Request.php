@@ -250,8 +250,10 @@ abstract class WP_Async_Request
      */
     protected function is_valid_loopback_request()
     {
+        // Anything but a string (omnioffloader_token[]=…) is refused without
+        // being cast: the cast would log a PHP warning for every such request.
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the request's authentication: an HMAC token, checked below.
-        $token = isset($_POST[ self::TOKEN_FIELD ]) ? sanitize_text_field(wp_unslash((string) $_POST[ self::TOKEN_FIELD ])) : '';
+        $token = isset($_POST[ self::TOKEN_FIELD ]) && is_string($_POST[ self::TOKEN_FIELD ]) ? sanitize_text_field(wp_unslash($_POST[ self::TOKEN_FIELD ])) : '';
 
         if ('' === $token) {
             return false;

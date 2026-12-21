@@ -17,7 +17,7 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.2.4",
 		"@wordpress/scripts": "^34.0.0",
-		"puppeteer-core": "^25.19.0",
+		"puppeteer-core": "^26.0.0",
 		"typescript": "^5.7.0"
 	},
 	"dependencies": {

@@ -570,21 +570,20 @@
 
 		inFlightCheckRunning = true;
 
-		var url = config.restUrl;
-		var params = [];
+		// Send the IDs in the request body. A long query string makes some
+		// servers write an error to their log on every request.
+		var data = {};
 		if (queryIds.length) {
-			params.push('ids=' + queryIds.join(','));
+			data.ids = queryIds.join(',');
 		}
 		if (knownPairs.length) {
-			params.push('known=' + encodeURIComponent(knownPairs.join(',')));
-		}
-		if (params.length) {
-			url += (url.indexOf('?') === -1 ? '?' : '&') + params.join('&');
+			data.known = knownPairs.join(',');
 		}
 
 		$.ajax({
-			url: url,
-			method: 'GET',
+			url: config.restUrl,
+			method: 'POST',
+			data: data,
 			headers: { 'X-WP-Nonce': config.nonce },
 			dataType: 'json'
 		}).done(function(response) {

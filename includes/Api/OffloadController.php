@@ -137,7 +137,9 @@ class OffloadController extends BaseController {
 			$this->namespace,
 			'/offload/attachment-status',
 			array(
-				'methods'             => \WP_REST_Server::READABLE,
+				// The media status script sends its IDs with POST to keep the
+				// request URL short. GET is still accepted for older scripts.
+				'methods'             => array( \WP_REST_Server::READABLE, \WP_REST_Server::CREATABLE ),
 				'callback'            => array( $this, 'attachment_status_response' ),
 				'permission_callback' => array( $this, 'media_permissions_check' ),
 				'args'                => array(
@@ -521,11 +523,12 @@ class OffloadController extends BaseController {
 	}
 
 	/**
-	 * GET /offload/attachment-status?ids=139,140
+	 * Handles the attachment status check.
 	 *
 	 * Returns current offload status for requested attachment IDs and active bulk state.
 	 *
 	 * @since 0.1.1
+	 * @since 0.1.8 Accepts POST requests, with the parameters in the body.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return \WP_REST_Response

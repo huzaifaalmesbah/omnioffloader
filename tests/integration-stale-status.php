@@ -3,8 +3,9 @@
  * Integration test: the Media Library status route clears a "queued" /
  * "processing" status that no job will ever resolve.
  *
- * Needs a configured provider (the route only exists with the engine on);
- * touches no bucket.
+ * Needs a configured provider (the stale check reads the upload queue, which
+ * only exists with the engine on); touches no bucket. The route's methods
+ * and permissions are covered in CI by integration-status-route.php.
  *
  * Usage: wp --user=<admin> eval-file tests/integration-stale-status.php
  *
@@ -47,9 +48,14 @@ function omnioffloader_stale_attachment( $status, $age ) {
 	return $id;
 }
 
-function omnioffloader_poll( array $ids ) {
-	$request = new WP_REST_Request( 'GET', '/omnioffloader/v1/offload/attachment-status' );
-	$request->set_param( 'ids', implode( ',', $ids ) );
+function omnioffloader_poll( array $ids, $method = 'POST' ) {
+	$request = new WP_REST_Request( $method, '/omnioffloader/v1/offload/attachment-status' );
+	if ( 'POST' === $method ) {
+		// media-status.js sends the IDs as a form body.
+		$request->set_body_params( array( 'ids' => implode( ',', $ids ) ) );
+	} else {
+		$request->set_query_params( array( 'ids' => implode( ',', $ids ) ) );
+	}
 
 	return rest_do_request( $request )->get_data();
 }
@@ -78,6 +84,10 @@ set_site_transient( Plugin::cli_job_lock_key(), 'offload', MINUTE_IN_SECONDS );
 $data = omnioffloader_poll( array( $old_queued ) );
 delete_site_transient( Plugin::cli_job_lock_key() );
 omnioffloader_stale_check( 'queued' === $data['statuses']->{$old_queued}['status'], 'status kept while a job runs' );
+
+echo "\nTest 3: GET still works (cached copies of the old script)\n";
+$data = omnioffloader_poll( array( $old_processing ), 'GET' );
+omnioffloader_stale_check( isset( $data['statuses']->{$old_processing} ), 'GET with ?ids= returns the status' );
 
 echo "\nCleanup…\n";
 foreach ( array( $old_queued, $old_processing, $fresh_queued ) as $id ) {
